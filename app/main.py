@@ -2,8 +2,10 @@ from fastapi import FastAPI, Depends
 from sqlalchemy import text
 from sqlalchemy.orm import Session
 from app.database import get_db
+from app.routers import events
 
 app = FastAPI()
+app.include_router(events.router)
 
 @app.get("/")
 def home():
