@@ -3,9 +3,12 @@ from sqlalchemy import text
 from sqlalchemy.orm import Session
 from app.database import get_db
 from app.routers import events
+from app.routers import events, auth
 
 app = FastAPI()
 app.include_router(events.router)
+app.include_router(events.router)
+app.include_router(auth.router)
 
 @app.get("/")
 def home():

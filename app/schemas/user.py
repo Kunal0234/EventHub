@@ -1,0 +1,26 @@
+from pydantic import BaseModel, ConfigDict,EmailStr
+from datetime import datetime
+from typing import Literal
+
+
+class UserCreate(BaseModel):
+    name: str 
+    email:EmailStr
+    password:str
+    role: Literal["user", "organizer"] = "user"
+
+class UserResponse(BaseModel):
+    id:int
+    name:str
+    email:EmailStr
+    role: Literal["user", "organizer"] = "user"
+    created_at:datetime
+    model_config =  ConfigDict(from_attributes=True)
+
+class UserLogin(BaseModel):
+    email:EmailStr
+    password:str
+
+class Token(BaseModel):
+    access_token: str
+    token_type: str
